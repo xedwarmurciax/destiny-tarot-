@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destiny Tarot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(#1b1b2f, #162447);
+      color: #fff;
+    }
+    header {
+      text-align: center;
+      padding: 2rem;
+      background-color: #1f4068;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+    }
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+    .card {
+      background-color: #e43f5a;
+      color: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .description {
+      padding: 1rem 2rem;
+      background-color: #1f4068;
+      text-align: center;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #1b1b2f;
+      font-size: 0.9rem;
+    }
+    .hidden-message {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      background-color: #e43f5a;
+      padding: 1rem;
+      border-radius: 8px;
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Destiny Tarot</h1>
+    <p>Discover what the universe has for you today</p>
+  </header>
+
+  <div class="description">
+    <p>Click on a card to reveal your destiny.</p>
+  </div>
+
+  <main class="card-container">
+    <div class="card" data-message="The Magician: Power, skill, and manifestation. Associated with Mercury, ruler of Gemini and Virgo. Reflects communication and intellectual mastery.">
+      <h2>🪄</h2>
+      <p>The Magician</p>
+    </div>
+    <div class="card" data-message="The Star: Hope, inspiration, and renewal. Connected to Aquarius, sign of vision, idealism, and progress.">
+      <h2>✨</h2>
+      <p>The Star</p>
+    </div>
+    <div class="card" data-message="Death: End of a cycle and transformation. Linked to Scorpio, bringing deep rebirth and emotional evolution.">
+      <h2>💀</h2>
+      <p>Death</p>
+    </div>
+    <div class="card" data-message="The Sun: Joy, success, and clarity. Associated with Leo, symbol of vitality, strength, and creative power.">
+      <h2>☀️</h2>
+      <p>The Sun</p>
+    </div>
+    <div class="card" data-message="The Moon: Intuition, dreams, and the subconscious. Tied to Pisces, reflecting emotional depth and spiritual awareness.">
+      <h2>🌙</h2>
+      <p>The Moon</p>
+    </div>
+    <div class="card" data-message="The Lovers: Choices, union, and harmony. Connected to Gemini, highlighting duality and meaningful relationships.">
+      <h2>💘</h2>
+      <p>The Lovers</p>
+    </div>
+    <div class="card" data-message="The Emperor: Authority, structure, and control. Linked to Aries, ruler of action, ambition, and leadership.">
+      <h2>👑</h2>
+      <p>The Emperor</p>
+    </div>
+    <div class="card" data-message="The Hierophant: Wisdom, tradition, and spiritual guidance. Associated with Taurus, sign of stability and sacred knowledge.">
+      <h2>📜</h2>
+      <p>The Hierophant</p>
+    </div>
+    <div class="card" data-message="The Chariot: Willpower, triumph, and direction. Connected to Cancer, emphasizing emotional control and determination.">
+      <h2>🚗</h2>
+      <p>The Chariot</p>
+    </div>
+    <div class="card" data-message="Justice: Balance, fairness, and truth. Linked to Libra, symbol of harmony, justice, and reason.">
+      <h2>⚖️</h2>
+      <p>Justice</p>
+    </div>
+  </main>
+
+  <div class="description">
+    <div id="message" class="hidden-message"></div>
+  </div>
+
+  <footer>
+    &copy; 2025 Destiny Tarot. All rights reserved.
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const messageBox = document.getElementById('message');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const message = card.getAttribute('data-message');
+        messageBox.innerText = message;
+        messageBox.style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>
